@@ -1,0 +1,1287 @@
+/* A separate clipping layer protects keyboard outlines and badge counters. */
+.flair {
+  --flair: #15803d;
+  --flairInk: var(--flair);
+  --flairPaper: white;
+  position: relative;
+  isolation: isolate;
+}
+.dark .flair {
+  --flairPaper: var(--surface);
+  --flairInk: #8de7ad;
+}
+.flair.flair-danger {
+  --flair: #be3146;
+}
+.dark .flair.flair-danger {
+  --flairInk: #ff95a5;
+}
+.app .flair > .flairClip {
+  display: block;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+.app .flair .flairClip > .flairDrop {
+  background-color: var(--flair);
+  position: absolute;
+  display: block;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  transform: scale(0);
+  pointer-events: none;
+}
+.flair-control > .flairClip {
+  opacity: 0.13;
+}
+.dark .flair-control > .flairClip {
+  opacity: 0.4;
+}
+.app .flair.flair-pill.btn {
+  display: inline-flex;
+  position: relative;
+  isolation: isolate;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1.5px solid var(--flairInk);
+  border-radius: 9999px;
+  background: var(--flairPaper);
+  color: var(--flairInk);
+  font-size: 0.765rem;
+  font-weight: 680;
+  line-height: 1.35;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  white-space: normal;
+  text-align: center;
+  overflow: hidden;
+  min-width: 0;
+  padding: 8px 17px;
+  transform: none;
+  transition:
+    color 0.36s ease,
+    box-shadow 0.3s,
+    scale 0.2s;
+}
+.app .flair-pill .flairLabel {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  z-index: 1;
+  min-width: 0;
+  text-wrap: balance;
+}
+.app .flair-pill .flairBadge {
+  color: white;
+  background: var(--flair);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  transition:
+    color 0.32s,
+    background 0.32s;
+}
+.app .flairBadge svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.35;
+  transition: translate 0.35s;
+}
+.app .flair.flair-pill.btn:has(.flairBadge) {
+  padding: 7px 9px 7px 19px;
+}
+.app .flair.flair-pill.btn:active:not(:disabled) {
+  scale: 0.975;
+}
+.app .flair.flair-pill.btn.selected {
+  background: var(--mint);
+}
+.app .flair-pill.btn:focus-visible {
+  outline-offset: 4px;
+}
+@media (any-hover: hover) {
+  .app .flair.flair-pill.btn:has(.flairDrop[data-active]):not(:disabled),
+  .app .flair-icon.btn:has(.flairDrop[data-active]):not(:disabled) {
+    color: white;
+    box-shadow: 0 5px 16px #144c271e;
+    transition:
+      color 0.32s 0.1s,
+      box-shadow 0.3s,
+      scale 0.18s;
+  }
+  .app .flair-pill.btn:has(.flairDrop[data-active]):not(:disabled) .flairBadge {
+    background: white;
+    color: var(--flair);
+  }
+  .app
+    .flair-pill.btn:has(.flairDrop[data-active]):not(:disabled)
+    .flairBadge
+    svg {
+    translate: 1px;
+  }
+}
+.app .authMain .flair.flair-pill.btn {
+  width: 100%;
+  min-height: 54px;
+  padding-left: 46px;
+  padding-right: 46px;
+  font-size: 0.84rem;
+  letter-spacing: 0.07em;
+}
+.authMain .flairBadge {
+  position: absolute;
+  right: 12px;
+}
+.app .authMain .flair.browseAction.btn {
+  align-self: center;
+  min-height: 46px;
+  width: max-content;
+  max-width: 100%;
+  font-size: 0.72rem;
+  padding-inline: 22px 54px;
+  margin-top: 1px;
+}
+.authMain .browseAction .flairBadge {
+  right: 9px;
+}
+.app .coverHeader .flair.btn.access,
+.app .coverHeader .flair.btn.listBtn {
+  white-space: nowrap;
+  min-height: 42px;
+  padding: 7px 15px;
+}
+.app .coverHeader .flair.btn .flairLabel {
+  gap: 6px;
+}
+.app .coverHeader .flair.btn svg {
+  width: 17px;
+  height: 17px;
+}
+.app .home .resultHeader .flair.btn {
+  padding: 7px 14px;
+}
+.app .confirmActions .flair.flair-pill.btn {
+  gap: 5px;
+  padding: 8px 6px;
+  font-size: 0.73rem;
+  letter-spacing: 0.015em;
+}
+.confirmBody p {
+  overflow-wrap: anywhere;
+}
+.deleteArea {
+  margin-top: 6px;
+  padding-top: 22px;
+  border-top: 1px solid var(--stroke);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.deleteArea p {
+  font-size: 0.88rem;
+  margin-top: 5px;
+}
+.heartBurst {
+  pointer-events: none;
+  position: absolute;
+  inset: 50%;
+}
+.heartBurst i {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: 4px;
+  height: 4px;
+  opacity: 0;
+  border-radius: 50%;
+  background: #ff4265;
+}
+.heartBurst i:nth-child(odd) {
+  background: #ffb3bb;
+  width: 3px;
+  height: 5px;
+}
+@media (max-width: 1150px) {
+  .app .coverHeader .flair.btn.access,
+  .app .coverHeader .flair.btn.listBtn {
+    font-size: 0.7rem;
+    padding: 7px 11px;
+  }
+}
+@media (max-width: 700px) {
+  .app .flair.flair-pill.btn {
+    font-size: 0.71rem;
+    letter-spacing: 0.025em;
+    gap: 7px;
+    padding: 8px 12px;
+  }
+  .app .flair.flair-pill.btn:has(.flairBadge) {
+    padding: 7px 8px 7px 12px;
+  }
+  .app .pair .flair.flair-pill.btn {
+    padding: 8px 6px;
+    gap: 5px;
+  }
+  .app .pair .flairBadge {
+    width: 22px;
+    height: 22px;
+  }
+  .app .pair .flairLabel {
+    gap: 4px;
+  }
+  .app .coverHeader .flair.btn.access {
+    min-height: 38px;
+  }
+}
+@media (max-width: 385px) {
+  .app .pair .flair.flair-pill.btn {
+    font-size: 0.66rem;
+    letter-spacing: 0.01em;
+  }
+  .app .pair .flairBadge,
+  .app .confirmActions .flairLabel svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app .flair.flair-pill.btn:hover:not(:disabled) {
+    background: var(--flair);
+    color: white;
+  }
+  .app .flair.flair-pill.btn:hover:not(:disabled) .flairBadge {
+    color: var(--flair);
+    background: white;
+  }
+  .flairClip {
+    display: none !important;
+  }
+  .resultProgress {
+    display: none;
+  }
+}
+/* Notifications stay above route transitions and leave navigation interactive. */
+.feedback {
+  --tone: #087458;
+  --tint: #e2f7ed;
+  --deep: #043f2f;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 14px);
+  right: max(env(safe-area-inset-right, 0px), 16px);
+  left: auto !important;
+  width: fit-content !important;
+  max-width: calc(100vw - 24px) !important;
+  z-index: 100;
+  pointer-events: auto;
+  padding: 5px 12px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--stroke);
+  background: var(--surface);
+  box-shadow:
+    0 12px 36px #06231a1c,
+    0 2px 8px #13271c0d;
+  overflow: hidden;
+  isolation: isolate;
+  transform-origin: top right;
+}
+.feedback .resultHead {
+  gap: 7px;
+}
+.feedback .resultTag,
+.feedback .resultNote,
+.feedback .resultProgress {
+  display: none !important;
+}
+.feedback .resultIcon {
+  width: 22px;
+  height: 22px;
+}
+.feedback b {
+  font-size: 13px;
+  white-space: nowrap;
+}
+.feedback::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(
+      140% 120% at 0% 0%,
+      color-mix(in srgb, var(--tone) 14%, transparent),
+      transparent 62%
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--tone) 9%, transparent),
+      transparent 46%,
+      color-mix(in srgb, var(--tone) 7%, transparent)
+    );
+  pointer-events: none;
+}
+.feedback.saved,
+.feedback.unsaved {
+  --tone: #df315c;
+  --tint: #ffe9ef;
+  --deep: #9e1b3a;
+}
+.feedback.failed {
+  --tone: #bd3248;
+  --tint: #ffeaed;
+  --deep: #831a2c;
+}
+.feedback.logout,
+.feedback.deleted {
+  --tone: #3d536c;
+  --tint: #e9eff8;
+  --deep: #263a52;
+}
+.feedback.cancelled {
+  --tone: #b33a4f;
+  --tint: #ffe9ee;
+  --deep: #7c1d32;
+}
+.feedback.booking {
+  --tone: #067a58;
+  --tint: #dcf7ec;
+  --deep: #044533;
+}
+.resultHead {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+.feedback .resultIcon {
+  display: grid;
+  position: relative;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.65), transparent 52%),
+    var(--tint);
+  color: var(--tone);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--tone) 16%, transparent),
+    0 6px 16px color-mix(in srgb, var(--tone) 20%, transparent);
+}
+.resultOrbit {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1.5px solid currentColor;
+  opacity: 0;
+}
+.feedback .resultCopy {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.feedback .resultTag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-bottom: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone) 14%, transparent);
+  color: var(--tone);
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+.feedback b {
+  font-size: 1rem;
+  letter-spacing: -0.025em;
+  display: block;
+  line-height: 1.3;
+}
+.feedback small,
+.feedback .resultNote {
+  font-size: 0.83rem;
+  line-height: 1.5;
+  display: block;
+  color: var(--muted);
+  margin-top: 0;
+}
+.feedback .resultNote {
+  padding-left: 59px;
+  margin-top: -2px;
+}
+.dismissToast {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: var(--muted);
+  pointer-events: auto;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+.dismissToast:hover {
+  background: var(--wash);
+  color: var(--ink);
+  transform: rotate(90deg);
+}
+.resultProgress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  opacity: 0.85;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(
+    90deg,
+    var(--tone),
+    color-mix(in srgb, var(--tone) 55%, #ffffff)
+  );
+  transform-origin: left;
+}
+.resultShine {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  transform: translateX(-120%);
+  background: linear-gradient(
+    105deg,
+    transparent 32%,
+    color-mix(in srgb, var(--tone) 18%, transparent) 45%,
+    rgba(255, 255, 255, 0.5) 50%,
+    color-mix(in srgb, var(--tone) 14%, transparent) 55%,
+    transparent 68%
+  );
+  opacity: 0.7;
+}
+.feedback canvas {
+  position: absolute;
+  width: min(310px, 86vw);
+  height: auto;
+  left: 50%;
+  top: 0;
+  translate: -50% -30%;
+  pointer-events: none;
+}
+.bookingModalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(12, 24, 20, 0.48);
+  backdrop-filter: blur(6px);
+}
+.bookingModalCard {
+  position: relative;
+  width: min(400px, 100%);
+  background: var(--surface, #ffffff);
+  color: var(--ink, #17231f);
+  border-radius: 28px;
+  border: 1px solid var(--stroke, #dfe6e2);
+  padding: 36px 26px 26px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 28px 80px rgba(6, 35, 26, 0.24);
+  overflow: hidden;
+  isolation: isolate;
+}
+.bookingModalCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.75;
+}
+.bookingModalCard > *:not(.bookingModalCanvas):not(.bookingModalClose) {
+  position: relative;
+  z-index: 1;
+}
+.bookingModalClose {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid var(--stroke, #dfe6e2);
+  background: var(--bg, #ffffff);
+  color: var(--ink, #17231f);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 3;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.bookingModalClose:hover {
+  transform: scale(1.06);
+  border-color: var(--accent, #007652);
+}
+.bookingModalBadgeWrap {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+}
+.bookingModalRing {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--accent, #007652);
+  opacity: 0;
+  pointer-events: none;
+}
+.bookingModalBadge {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--mint, #e5f8ef);
+  color: var(--accent, #007652);
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent, #007652) 18%, transparent);
+}
+.bookingModalEyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted, #63716b);
+  margin-bottom: 8px;
+}
+.bookingModalTitle {
+  margin: 0 0 8px;
+  font-size: 26px;
+  line-height: 1.18;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink, #17231f);
+}
+.bookingModalSub {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted, #63716b);
+  max-width: 300px;
+}
+.bookingModalPill {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1.5px dashed color-mix(in srgb, var(--accent, #007652) 38%, transparent);
+  background: var(--wash, #f5f8f6);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 18px;
+}
+.bookingModalPill strong {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--accent, #007652);
+}
+.bookingModalPill span {
+  font-size: 12px;
+  color: var(--muted, #63716b);
+}
+.bookingModalPrimary {
+  width: 100%;
+  padding: 13px 18px;
+  border-radius: 14px;
+  border: none;
+  background: #007652;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0, 118, 82, 0.28);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+.bookingModalPrimary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+.bookingModalSecondary {
+  margin-top: 10px;
+  padding: 8px 14px;
+  border: none;
+  background: transparent;
+  color: var(--ink, #17231f);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0.82;
+  transition: opacity 0.2s ease;
+}
+.bookingModalSecondary:hover {
+  opacity: 1;
+}
+@media (max-width: 660px) {
+  .feedback {
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    right: 12px;
+    width: min(372px, calc(100vw - 24px));
+    padding: 13px 10px 16px 12px;
+    border-radius: 18px;
+  }
+  .feedback .resultNote {
+    padding-left: 57px;
+  }
+}
+
+/* Preserve room for the account menu when returning from authentication. */
+.coverHeader ~ .feedback:is(.login, .created, .logout, .deleted) {
+  top: 96px;
+}
+@media (max-width: 1020px) {
+  .coverHeader ~ .feedback:is(.login, .created, .logout, .deleted) {
+    top: 86px;
+  }
+}
+@media (max-width: 700px) {
+  .coverHeader ~ .feedback:is(.login, .created, .logout, .deleted) {
+    top: 72px;
+  }
+}
+@media (max-width: 700px) {
+  .app .authMain .flair.flair-pill.btn.authSubmit {
+    padding-inline: 44px;
+  }
+  .app .authMain .flair.flair-pill.btn.browseAction {
+    padding-inline: 18px 50px;
+  }
+}
+.app .flair.btn:disabled {
+  cursor: not-allowed;
+}
+.app .flair-control:active:not(:disabled) {
+  scale: 0.98;
+}
+
+/* Premium cancellation dialog: warm dashed invoice card, soft glow, red seal. */
+.confirmation {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  overflow: hidden;
+  background: var(--surface);
+  border-radius: 26px;
+  animation: none;
+}
+.confirmation::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 120px;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      90% 100% at 12% 0%,
+      color-mix(in srgb, #c4364a 16%, transparent),
+      transparent 68%
+    ),
+    radial-gradient(
+      70% 90% at 92% 12%,
+      color-mix(in srgb, #c4364a 8%, transparent),
+      transparent 70%
+    );
+  animation: fadein 0.34s ease-out;
+}
+.confirmation::backdrop {
+  background: #071a1666;
+  backdrop-filter: blur(6px);
+  animation-duration: 0.28s;
+}
+.confirmBody {
+  position: relative;
+  z-index: 1;
+}
+.confirmSymbol {
+  border-radius: 19px;
+  background:
+    radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.6), transparent 55%),
+    var(--mint);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--accent) 20%, transparent),
+    0 8px 20px color-mix(in srgb, var(--accent) 22%, transparent);
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
+}
+.confirmSymbol.remove {
+  color: #b02d42;
+  background:
+    radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.6), transparent 55%),
+    #ffeeec;
+  box-shadow:
+    inset 0 0 0 1px #f4c4c9,
+    0 10px 24px #c4364a2e;
+}
+.confirmBody .between {
+  align-items: flex-start;
+}
+.confirmBody h2 {
+  letter-spacing: -0.05em;
+}
+.confirmItem {
+  border: 1px solid var(--stroke);
+  border-radius: 18px;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--wash) 70%, transparent),
+      var(--wash)
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 4px 14px #0a251c0a;
+  overflow-wrap: normal;
+}
+.confirmItem > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+.confirmItem b {
+  letter-spacing: -0.02em;
+  margin-bottom: 2px;
+}
+.confirmItem small {
+  color: var(--muted);
+  font-weight: 500;
+}
+.confirmWarning {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-left: 3px solid #c4364a;
+  border-radius: 0 12px 12px 0;
+  background: color-mix(in srgb, #c4364a 9%, transparent);
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+.confirmActions .flair.flair-pill.btn {
+  border-radius: 16px;
+  min-height: 50px;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  padding: 8px 12px;
+  transition:
+    color 0.3s ease,
+    box-shadow 0.3s,
+    scale 0.2s;
+}
+.confirmActions .outlineBtn {
+  background: var(--bg);
+}
+.confirmActions .remove {
+  color: white;
+  background: linear-gradient(135deg, #d0485c, #b02d42 78%);
+  border-color: transparent;
+  box-shadow: 0 10px 24px #c4364a3a;
+}
+.confirmActions .remove:hover {
+  background: linear-gradient(135deg, #c43c50, #9f2439 78%);
+  box-shadow: 0 13px 28px #c4364a4a;
+}
+.dark .confirmation::before {
+  background:
+    radial-gradient(
+      90% 100% at 12% 0%,
+      color-mix(in srgb, #ff7a8c 16%, transparent),
+      transparent 68%
+    ),
+    radial-gradient(
+      70% 90% at 92% 12%,
+      color-mix(in srgb, #ff7a8c 9%, transparent),
+      transparent 70%
+    );
+}
+.dark .confirmSymbol.remove {
+  color: #ffb0ba;
+  background:
+    radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.12), transparent 55%),
+    #3b1f25;
+  box-shadow:
+    inset 0 0 0 1px #6b2c38,
+    0 10px 24px #00000052;
+}
+.dark .confirmItem {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 4px 14px #00000024;
+}
+@media (max-width: 365px) {
+  .confirmActions .flair.flair-pill.btn {
+    font-size: 0.7rem;
+    letter-spacing: 0.01em;
+  }
+}
+
+/* Theme switch: a slow translucent cream-drip curtain of the next theme pours down. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 1;
+}
+.themeVeil {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  background: transparent;
+  overflow: visible;
+  will-change: transform;
+}
+.app .themeVeil .themeDrip {
+  position: absolute;
+  top: calc(100% - 2px);
+  left: 0;
+  width: 100%;
+  height: 185px;
+  display: block;
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.24));
+}
+.app .themeVeil .themeDripFill {
+  fill: color-mix(in srgb, var(--veil, #ffffff) 86%, transparent);
+}
+.app .themeVeil .themeDripGloss {
+  stroke: rgba(255, 255, 255, 0.42);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app .themeVeil {
+    display: none;
+  }
+}
+.app .console {
+  background: #f1f4f8;
+}
+.app.dark .console {
+  background: #111514;
+}
+.app .console .manageSearch input {
+  border-radius: 999px !important;
+  background: color-mix(in srgb, var(--surface) 62%, transparent) !important;
+  backdrop-filter: blur(14px) !important;
+}
+.app .console .kpis > :first-child,
+.app .vendor .kpis > :first-child {
+  background: linear-gradient(135deg, #007652, #059669) !important;
+  color: #ffffff !important;
+}
+.app .console > main {
+  scroll-behavior: smooth;
+}
+.app .console .box:not(:first-child),
+.app .vendor .box:not(.lead) {
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--stroke));
+  border-radius: 22px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.app .console .box:hover,
+.app .vendor .box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.14);
+}
+@media (min-width: 901px) {
+  .app .console > aside {
+    position: sticky;
+    top: 16px;
+    margin: 16px 0 16px 16px;
+    height: fit-content;
+    align-self: start;
+    padding: 16px 12px;
+    gap: 12px;
+    border-radius: 22px;
+    padding: 16px 12px;
+    border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--stroke));
+    background: color-mix(in srgb, var(--surface) 82%, transparent);
+    backdrop-filter: blur(20px) saturate(170%);
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.1);
+  }
+}
+.app main.page {
+  min-height: 65dvh;
+}
+.app .btn:not([aria-label="Search"]),
+.app .flair.flair-pill.btn:not([aria-label="Search"]),
+.app .flair-pill.btn:not([aria-label="Search"]) {
+  background: color-mix(in srgb, var(--surface, #ffffff) 68%, transparent) !important;
+  backdrop-filter: blur(18px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+.app .btn:hover,
+.app .flair.flair-pill.btn:hover,
+.app .flair-pill.btn:hover {
+  background: color-mix(in srgb, var(--surface, #ffffff) 84%, transparent) !important;
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.9),
+    0 8px 22px rgba(0, 0, 0, 0.14);
+}
+.app .search button[aria-label="Search"],
+.app .heroSearch button[aria-label="Search"],
+.app .search .btn,
+.app .search button[type="submit"],
+.app .search button.icon,
+.app .search button:last-of-type,
+.app .heroSearch button:last-of-type {
+  background: #007652 !important;
+  background-color: #007652 !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+.app .search button:last-of-type svg,
+.app .heroSearch button:last-of-type svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+.adminMobileDock {
+  display: none;
+}
+.app .inbox form button {
+  background: #007652 !important;
+  background-color: #007652 !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+.app .inbox form button svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+.supportBackBtn {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .supportBackBtn {
+    display: inline-flex !important;
+  }
+  .supportGrid {
+    grid-template-columns: 1fr !important;
+    min-height: auto !important;
+  }
+  .supportGrid.supportListOpen > div:nth-child(2),
+  .supportGrid.supportListOpen > div:nth-child(3) {
+    display: none !important;
+  }
+  .supportGrid.supportChatOpen > div:nth-child(1) {
+    display: none !important;
+  }
+  .supportGrid.supportChatOpen > div:nth-child(2) {
+    height: calc(100dvh - 260px) !important;
+  }
+  .supportGrid > div:nth-child(2) > div:nth-child(2) {
+    flex: 1 !important;
+    max-height: none !important;
+  }
+  .inboxPage {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .inbox {
+    height: calc(100dvh - 160px) !important;
+    max-height: calc(100dvh - 160px) !important;
+  }
+  .inbox form button {
+    background: #007652 !important;
+    background-color: #007652 !important;
+    color: #ffffff !important;
+  }
+  .inbox form button svg {
+    color: #ffffff !important;
+    stroke: #ffffff !important;
+  }
+  .supportGrid {
+    grid-template-columns: 1fr !important;
+  }
+  .supportGrid > div:nth-child(2) > div:first-child {
+    max-height: 30dvh !important;
+  }
+  .inboxPage {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .inbox {
+    height: calc(100dvh - 160px) !important;
+    max-height: calc(100dvh - 160px) !important;
+  }
+  .inbox form button {
+    background: #007652 !important;
+    background-color: #007652 !important;
+    color: #ffffff !important;
+  }
+  .inbox form button svg {
+    color: #ffffff !important;
+    stroke: #ffffff !important;
+  }
+  .app .console {
+  background: #f1f4f8;
+}
+.app.dark .console {
+  background: #111514;
+}
+.app .console .manageSearch input {
+  border-radius: 999px !important;
+  background: color-mix(in srgb, var(--surface) 62%, transparent) !important;
+  backdrop-filter: blur(14px) !important;
+}
+.app .console .kpis > :first-child,
+.app .vendor .kpis > :first-child {
+  background: linear-gradient(135deg, #007652, #059669) !important;
+  color: #ffffff !important;
+}
+.app .console > main {
+  scroll-behavior: smooth;
+}
+.app .console .box:not(:first-child),
+.app .vendor .box:not(.lead) {
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--stroke));
+  border-radius: 22px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.app .console .box:hover,
+.app .vendor .box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.14);
+}
+@media (min-width: 901px) {
+  .app .console > aside {
+    position: sticky;
+    top: 16px;
+    margin: 16px 0 16px 16px;
+    height: fit-content;
+    align-self: start;
+    padding: 16px 12px;
+    gap: 12px;
+    border-radius: 22px;
+    padding: 16px 12px;
+    border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--stroke));
+    background: color-mix(in srgb, var(--surface) 82%, transparent);
+    backdrop-filter: blur(20px) saturate(170%);
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.1);
+  }
+}
+.app main.page {
+  min-height: 65dvh;
+}
+.app .btn:not([aria-label="Search"]),
+.app .flair.flair-pill.btn:not([aria-label="Search"]),
+.app .flair-pill.btn:not([aria-label="Search"]) {
+  background: color-mix(in srgb, var(--surface, #ffffff) 68%, transparent) !important;
+  backdrop-filter: blur(18px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+.app .btn:hover,
+.app .flair.flair-pill.btn:hover,
+.app .flair-pill.btn:hover {
+  background: color-mix(in srgb, var(--surface, #ffffff) 84%, transparent) !important;
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.9),
+    0 8px 22px rgba(0, 0, 0, 0.14);
+}
+.app .search button[aria-label="Search"],
+.app .heroSearch button[aria-label="Search"],
+.app .search .btn,
+.app .search button[type="submit"],
+.app .search button.icon,
+.app .search button:last-of-type,
+.app .heroSearch button:last-of-type {
+  background: #007652 !important;
+  background-color: #007652 !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+.app .search button:last-of-type svg,
+.app .heroSearch button:last-of-type svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+.adminMobileDock {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    position: fixed;
+    top: auto !important;
+    bottom: max(14px, env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto !important;
+    height: auto !important;
+    z-index: 85;
+    padding: 5px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--surface, #ffffff) 34%, transparent);
+    backdrop-filter: blur(32px) saturate(210%);
+    -webkit-backdrop-filter: blur(32px) saturate(210%);
+    border: 1px solid rgba(255, 255, 255, 0.52);
+    box-shadow:
+      0 16px 40px rgba(0, 0, 0, 0.18),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.85),
+      inset 0 -1.5px 2px rgba(0, 0, 0, 0.1);
+    max-width: calc(100vw - 24px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .adminMobileDock a::after {
+    display: none !important;
+  }
+  .adminMobileDock a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 8px;
+    border-radius: 999px;
+    color: var(--muted, #63716b);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.22s ease, color 0.22s ease, padding 0.22s ease;
+  }
+  .adminMobileDock a svg {
+    display: block !important;
+    width: 18px !important;
+    height: 18px !important;
+    flex-shrink: 0 !important;
+  }
+  .adminMobileDock a.active {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.18));
+    color: var(--accent, #007652);
+    padding: 8px 11px;
+    transform: scale(1.03);
+    transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.22s ease, color 0.22s ease;
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.85),
+      inset 0 -1px 2px rgba(0, 0, 0, 0.1),
+      0 10px 22px rgba(0, 0, 0, 0.18);
+  }
+  .mobileNav {
+    bottom: max(14px, env(safe-area-inset-bottom, 0px)) !important;
+    left: 12px !important;
+    right: 12px !important;
+    inset-inline: 12px !important;
+    padding: 6px !important;
+    border-radius: 999px !important;
+    background: color-mix(in srgb, var(--surface, #ffffff) 34%, transparent) !important;
+    backdrop-filter: blur(32px) saturate(210%) !important;
+    -webkit-backdrop-filter: blur(32px) saturate(210%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.52) !important;
+    box-shadow:
+      0 16px 40px rgba(0, 0, 0, 0.18),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.85),
+      inset 0 -1.5px 2px rgba(0, 0, 0, 0.1) !important;
+  }
+  .mobileNav > * {
+    padding: 7px 10px !important;
+    border-radius: 999px !important;
+    transition: background 0.22s ease, color 0.22s ease !important;
+  }
+  .mobileNav > *.active {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.18)) !important;
+    color: var(--accent, #007652) !important;
+    transform: scale(1.03) !important;
+    transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.22s ease, color 0.22s ease !important;
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.85),
+      inset 0 -1px 2px rgba(0, 0, 0, 0.1),
+      0 10px 22px rgba(0, 0, 0, 0.18) !important;
+  }
+  .app .console > main {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .app .console > aside {
+    display: none !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: auto !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: min(272px, 82vw) !important;
+    z-index: 95 !important;
+    background: var(--surface) !important;
+    padding: 24px 18px !important;
+    border-radius: 24px 0 0 24px !important;
+    border-left: 1px solid var(--stroke) !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    align-items: stretch !important;
+    gap: 18px !important;
+    box-shadow: -16px 0 44px rgba(0, 0, 0, 0.18) !important;
+  }
+  .app .console > aside.open {
+    display: flex !important;
+  }
+  .app .console > aside.open > div {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+    margin-top: 12px !important;
+    margin-bottom: auto !important;
+  }
+  .app .console > aside.open > div > a {
+    justify-content: flex-start !important;
+    width: 100% !important;
+    padding: 11px 14px !important;
+    border-radius: 12px !important;
+  }
+}
