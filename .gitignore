@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+.sites-runtime/
+*.tsbuildinfo
+.env*
+next-env.d.ts
+*.log
+
+*.zip
